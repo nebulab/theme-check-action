@@ -44,9 +44,15 @@ export function normalizeThemeCheckReport(report: unknown): ThemeCheckReport[] {
     throw new TypeError('Unsupported Shopify CLI theme check JSON report format');
   }
 
+  // Skip an issue in a shape we don't know rather than fail the whole check on it, so a new field
+  // value in a future CLI loses one annotation instead of every one.
   const issues = report.issues.filter(isShopifyCliJsonIssue);
-  if (issues.length !== report.issues.length) {
-    throw new TypeError('Unsupported Shopify CLI theme check JSON report format');
+  const skipped = report.issues.length - issues.length;
+  if (skipped > 0) {
+    console.warn(
+      `Skipped ${skipped} theme check issue(s) in an unsupported format: ` +
+        JSON.stringify(report.issues.find((issue) => !isShopifyCliJsonIssue(issue))),
+    );
   }
 
   const reportsByPath = new Map<string, ThemeCheckReport>();

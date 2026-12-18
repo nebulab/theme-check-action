@@ -148,3 +148,26 @@ test('rejects unsupported JSON output instead of passing it to annotation proces
     },
   );
 });
+
+test('skips Shopify CLI 5.x issues in an unknown shape and keeps the others', () => {
+  const originalWarn = console.warn;
+  const warnings = [];
+  console.warn = (message) => warnings.push(message);
+
+  try {
+    const reports = normalizeThemeCheckReport({
+      ...cliV5Output,
+      issues: [
+        ...cliV5Output.issues,
+        { ...cliV5Output.issues[0], severity: 'suggestion' },
+        { ...cliV5Output.issues[0], startColumn: 0 },
+      ],
+    });
+
+    assert.deepEqual(reports, normalizeThemeCheckReport(cliV5Output));
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /^Skipped 2 theme check issue\(s\) in an unsupported format: /);
+  } finally {
+    console.warn = originalWarn;
+  }
+});
