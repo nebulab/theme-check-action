@@ -1,8 +1,13 @@
+v2.3.1 / 2026-12-18
+==================
+
+  * Skip a Shopify CLI 5 issue in an unknown shape with a warning, instead of failing the whole check
+
 v2.3.0 / 2026-12-18
 ==================
 
   * Read the JSON report of Shopify CLI 5, which prints progress lines before it (Shopify/theme-check-action#72)
-  * Fix the columns of GitHub annotations for Shopify CLI 5 (Shopify/theme-check-action#72)
+  * Fix the columns of GitHub annotations, which were one to the left with every CLI version (Shopify/theme-check-action#72)
 
 v2.2.0 / 2025-10-17
 ==================
