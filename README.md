@@ -1,8 +1,10 @@
-# shopify/theme-check-action
+# nebulab/theme-check-action
 
 [About this repo](#about-this-repo) | [Usage](#usage) | [Configuration](#configuration)
 
 ## About this repo
+
+Nebulab's fork of [Shopify/theme-check-action](https://github.com/Shopify/theme-check-action). It reads the JSON report of Shopify CLI 5 as well as older versions, with the fix from [Shopify/theme-check-action#72](https://github.com/Shopify/theme-check-action/pull/72) by Efe Gökdemir.
 
 [`shopify theme check`](https://shopify.dev/docs/themes/tools/theme-check) on Shopify Theme Pull Requests using GitHub Actions.
 
@@ -10,7 +12,7 @@
 
 ## Usage
 
-Add `shopify/theme-check-action@v2` to the workflow of your Shopify theme.
+Add `nebulab/theme-check-action@v2` to the workflow of your Shopify theme.
 
 ```yml
 # .github/workflows/theme-check.yml
@@ -23,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Theme Check
-        uses: shopify/theme-check-action@v2
+        uses: nebulab/theme-check-action@v2
         with:
           theme_root: '.' # optional, could be './dist'
           token: ${{ github.token }}
@@ -36,7 +38,7 @@ jobs:
 >
 > For Theme Check Ruby support (`v1.X.X`), refer to the [`v1` documentation](https://github.com/Shopify/theme-check-action/tree/v1).
 
-`shopify/theme-check-action@v2` accepts the following arguments:
+`nebulab/theme-check-action@v2` accepts the following arguments:
 
 * `theme_root` - (optional, default: `'.'`) Path from repo root to the root of the theme (e.g. `'./dist'`).
 * `flags` - (optional) theme-check command line flags. (e.g. `'--fail-level suggestion'`)
