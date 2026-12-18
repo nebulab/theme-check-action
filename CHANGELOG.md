@@ -1,3 +1,9 @@
+v2.3.0 / 2026-12-18
+==================
+
+  * Read the JSON report of Shopify CLI 5, which prints progress lines before it (Shopify/theme-check-action#72)
+  * Fix the columns of GitHub annotations for Shopify CLI 5 (Shopify/theme-check-action#72)
+
 v2.2.0 / 2025-10-17
 ==================
 
